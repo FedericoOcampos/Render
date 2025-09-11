@@ -1,5 +1,4 @@
-# Orientative render.yaml defining two services: a Redis private service and a FastAPI web service.
-# Note: This is an example. Render's deploy UI will also let you create services and link them.
+# Render.yaml definiendo un servicio Redis y un servicio FastAPI en Docker
 services:
   - type: web
     name: render-fastapi-api
@@ -8,14 +7,18 @@ services:
     dockerfilePath: Dockerfile
     envVars:
       - key: REDIS_HOST
-        value: redis
+        fromService:
+          type: redis
+          name: redis
+          property: host
       - key: REDIS_PORT
-        value: "6379"
+        fromService:
+          type: redis
+          name: redis
+          property: port
       - key: PORT
         value: "8000"
 
-  - type: key_value
+  - type: redis
     name: redis
-    env: docker
     plan: free
-  
