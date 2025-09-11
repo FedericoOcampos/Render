@@ -14,9 +14,8 @@ services:
       - key: PORT
         value: "8000"
 
-  - type: private_service
-  type: key_value
-  name: redis
+  - type: key_value
+    name: redis
     env: docker
     plan: free
-    image: redis:7-alpine
+  
